@@ -30,7 +30,7 @@ h1{font-size:36px;letter-spacing:-.02em}.hero{background:linear-gradient(135deg,
 nav{max-width:520px;margin:auto;border-radius:24px 24px 0 0}nav button{border-radius:18px;font-size:12px;min-height:54px}nav svg{width:22px;height:22px;margin:0 auto 3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #timer{bottom:calc(env(safe-area-inset-bottom) + 96px)}
 #splash{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .4s;animation:weg 0s 4s forwards}
-#splash img{width:110px;border-radius:28px}#splash i{width:160px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}#splash i:after{content:"";display:block;height:100%;background:var(--hot);animation:laden 1.2s ease-out forwards}
+#splash img{width:min(72vw,300px);border-radius:56px}#splash b{font-size:38px}#splash i{width:min(72vw,300px);height:12px;border-radius:9px;background:var(--line);overflow:hidden}#splash i:after{content:"";display:block;height:100%;background:var(--hot);animation:laden 1.2s ease-out forwards}
 @keyframes laden{from{width:0}to{width:100%}}@keyframes weg{to{visibility:hidden}}
 body{background:radial-gradient(120% 40% at 50% 0,var(--line),var(--bg) 70%) fixed}
 h1{background:linear-gradient(90deg,var(--ink),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -54,7 +54,8 @@ nav button[aria-current]{background:var(--hot);color:var(--on);box-shadow:0 0 16
 [data-stil=kantig] .ex,[data-stil=kantig] details,[data-stil=kantig] .tiles div,[data-stil=kantig] .hero,[data-stil=kantig] button,[data-stil=kantig] input,[data-stil=kantig] select,[data-stil=kantig] nav,[data-stil=kantig] #seg{border-radius:4px}
 [data-stil=gross] body{zoom:1.15}
 #flexi svg{width:72px!important;height:75px!important}#flexi p{margin:2px 0;font-size:14px}#flexi small{display:block;color:var(--mut)}
-</style></head><body><div id="splash"><img src="icon-192.png" alt=""><b class="big">GripForce</b><i></i></div>
+#dash,#edit{display:none}#plan>details{padding:12px 14px}
+</style></head><body><div id="splash"><img src="icon-512.png" alt=""><b class="big">GripForce</b><i></i></div>
 <section id="t0"><h1>GripForce</h1><p id="rang"></p><div class="tiles" id="dash"></div><div id="warn"></div><button id="guide" class="go" style="margin:0 0 12px">▶ Geführtes Training</button><button id="kachel" class="ex" style="display:block;text-align:left;min-height:0;background-color:var(--card);color:var(--ink)"><b class="big" style="font-size:20px">🛠️ Trainingsplan erstellen</b><br><small>Eigene Listen und Wochenplan zusammenstellen</small></button><div class="ex" id="ch"></div><div class="ex" id="quests"></div><div id="days"></div>
 <div class="hero"><div class="ring big" id="ring"><span id="count"></span></div><div><h2 id="title"></h2><p id="sub"></p></div></div>
 <div id="tools" hidden><input id="tname" placeholder="Name des Tages, z. B. Brust oder Ruhetag" maxlength="30"><button id="clear" class="go">Ganzen Tag leeren</button></div><details><summary><b>🔥 Aufwärmen, ca. 6 Minuten</b></summary><div id="warm"></div></details><button id="uhr" class="go">Training starten</button><p id="dauer"></p><div id="plan"></div><button id="edit">Plan bearbeiten</button>
@@ -72,7 +73,8 @@ nav button[aria-current]{background:var(--hot);color:var(--on);box-shadow:0 0 16
 <button id="timer" style="z-index:6">Pause 90 s</button>
 <nav><button data-t="0" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Training</button><button data-t="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4M5 9l7 1 7-1M12 10v5l-3 6M12 15l3 6"/></svg>Körper</button><button data-t="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>Statistik</button><button data-t="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M7 4l3 7h4l3-7M12 11v5l-3 5M12 16l3 5"/></svg>Skills</button><button data-t="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M3 20a6 6 0 0 1 12 0M17 6a3 3 0 0 1 0 5M18 14a5 5 0 0 1 3 5"/></svg>Freunde</button><button data-t="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 1 0 9 9"/></svg>Verlauf</button></nav>
 <script>
-const VERSION="7.0",NEU="Online-Rangliste mit Gruppen-Code und Anstupsen."; // bei jedem Update ändern, auch in sw.js
+window.alert=t=>{document.getElementById("toast")?.remove();const d=document.createElement("div");d.id="toast";d.setAttribute("role","status");d.textContent=t;d.style.cssText="position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);max-width:488px;margin:auto;z-index:30;padding:14px 18px;border-radius:18px;background:var(--hot);color:var(--on);font-weight:700;box-shadow:0 8px 24px #0008";d.onclick=()=>d.remove();document.body.append(d);setTimeout(()=>d.remove(),3500)};
+const VERSION="8.4",NEU="Größerer Ladebildschirm."; // bei jedem Update ändern, auch in sw.js
 const P={1:"Bankdrücken:B|Schrägbank Kurzhanteln:B|Butterfly:B|Schulterdrücken:S|Seitheben:S|Trizeps am Kabel:A",
 2:"Liegestütze:B|Crunches:C|Beinheben:C|Russian Twists:C|Plank (Sek.):C|Mountain Climbers (Sek.):C",
 3:"Kniebeugen:L|Rumänisches Kreuzheben:L|Beinpresse:L|Beinstrecker:L|Beinbeuger:L|Wadenheben:W",
@@ -97,7 +99,11 @@ let edit=false;const day=()=>new Date($("d").value+"T12:00").getDay();
 const setPlan=(g,a)=>{P[g]=a.map(x=>x.join(":")).join("|");try{localStorage.setItem("plan",JSON.stringify(P))}catch(e){alert("Speichern geht hier nicht.")}plan()};
 function loadPlan(o){[0,1,2,3,4,5,6].forEach(g=>{if(typeof o?.[g]!=="string")return;P[g]=o[g];o[g].split("|").forEach(t=>{const[n,m]=t.split(":");if(n&&N[m])ALL[n]=m})})}
 try{loadPlan(JSON.parse(localStorage.getItem("plan")))}catch(e){}
-const list=g=>P[g]?P[g].split("|").map(t=>t.split(":")):[];
+const raw=g=>P[g]?P[g].split("|").map(t=>t.split(":")):[];
+const HEIM={B:["Liegestütze","Breite Liegestütze","Spiderman-Liegestütze"],S:["Pike-Liegestütze","Pike Push-ups","Plank mit Schultertippen"],A:["Enge Liegestütze","Bank-Dips","Liegestütze"],R:["Superman","Schwimmer"],C:["Crunches","Beinheben","Bicycle Crunches","Plank (Sek.)","Flutter Kicks","Dead Bug"],L:["Kniebeugen ohne Gewicht","Ausfallschritte","Glute Bridges","Sumo Squats","Rückwärts-Ausfallschritte","Wandsitzen","Jump Squats","Einbeinige Hip Thrusts"],W:["Wadenheben","Einbeiniges Wadenheben"]};
+let daheim="";try{daheim=localStorage.getItem("daheim")||""}catch(e){}
+const list=g=>{const p=raw(g);if(edit||daheim!==$("d").value||g!==day())return p;const da=new Set();return p.map(([n,m])=>{const h=HEIM[m]||[];const x=(h.includes(n)&&!da.has(n))?n:h.find(y=>!da.has(y));if(!x)return null;da.add(x);return[x,m]}).filter(Boolean)};
+const AUCH={"Abduktoren":"Hip Abduction","Adduktoren":"Hip Adduction","Beinpresse":"Leg Press","Beinstrecker":"Leg Extension","Beinbeuger":"Leg Curl"},lab=n=>AUCH[n]?`${n} (${AUCH[n]})`:n;
 const HILFE={"Bankdrücken":"Schulterblätter zusammen, Füße fest, Stange kontrolliert zur Brust.","Kniebeugen":"Rücken gerade, Knie in Richtung der Zehen, Fersen bleiben unten.","Rumänisches Kreuzheben":"Hüfte nach hinten, Rücken gerade, Stange nah am Bein.","Schulterdrücken":"Bauch anspannen, nicht ins Hohlkreuz gehen.","Latzug":"Ellbogen nach unten ziehen, ohne Schwung.","Langhantelrudern":"Oberkörper vorgebeugt und stabil, Stange zum Bauch.","Beinpresse":"Rücken bleibt an der Lehne, Knie oben nicht durchdrücken.","Liegestütze":"Körper bildet eine Linie, Ellbogen leicht am Körper.","Hip Thrusts":"Kinn leicht zur Brust, oben den Po anspannen.","Crunches":"Nicht am Kopf ziehen, langsam aufrollen.","Plank (Sek.)":"Po und Bauch fest, Hüfte nicht durchhängen lassen.","Bizepscurls":"Ellbogen bleiben am Körper, kein Schwung.","Seitheben":"Leichtes Gewicht, nur bis Schulterhöhe."};
 const art=n=>/\(Sek\.\)|^Plank$|Wandsitzen/.test(n)?"zeit":/Liegestütz|Push-up|Crunches|Sit-ups|Beinheben|Twists|Superman|Schwimmer|Dead Bug|Glute Bridges|ohne Gewicht|Flutter|Scissors|Schultertippen|Jump Squats/.test(n)?"koerper":"gewicht";
 const satzText=x=>{const a=art(x.n),z=x.z||Array.from({length:Math.min(x.s,20)||1},()=>[x.w,x.k]);return z.map(([w,k])=>a==="zeit"?`${w} s`:k?`${w} × ${k} kg`:`${w} Wdh.`).join(", ")};
@@ -115,20 +121,28 @@ const von_=x=>x.z||Array.from({length:Math.min(x.s,20)||1},()=>[x.w,x.k]);
 function tipp(n){return HILFE[n]||Object.entries(HILFE).find(([k])=>ANI[k]&&ANI[k]===ANI[n])?.[1]||""}
 function erklaer(n){const w=el("div");w.append(el("p","",`Trainiert: ${N[ALL[n]]||""}`));w.insertAdjacentHTML("beforeend",figur(n));w.querySelector("svg").style.cssText+=";display:block;width:100%;max-width:340px";
 if(tipp(n))w.append(el("p","",tipp(n)));return w}
+function schnell(start,a){if(!start.every(x=>x[0]===start[0][0]&&x[1]===start[0][1]))return saetze(start,a);
+let voll=null;const box=el("div"),r=el("div"),namen=["Sätze",a==="zeit"?"Sekunden":"Wdh.",...(a==="gewicht"?["kg"]:[])];
+r.style.cssText=`display:grid;grid-template-columns:repeat(${namen.length},1fr);gap:8px;margin-top:10px;text-align:center`;
+const inp=namen.map((t,j)=>{const w=el("div"),i=el("input");i.inputMode=j===2?"decimal":"numeric";i.value=[start.length,start[0][0],start[0][1]][j];i.setAttribute("aria-label",t);i.style.cssText="width:100%;text-align:center;font-weight:800;font-size:20px";i.onfocus=()=>i.select();w.append(i,el("small","",t));r.append(w);return i});
+const get=()=>{const[n,w,k]=inp.map(i=>zahl(i.value));return w>0?Array.from({length:Math.min(Math.round(n),20)},()=>[w,k||0]):[]};
+const mehr=el("button","","Sätze einzeln eintragen");mehr.style.cssText="background:none;box-shadow:none;color:var(--mut);font-size:13px;min-height:32px;padding:4px";
+mehr.onclick=()=>{const z=get();voll=saetze(z.length?z:start,a);box.replaceChildren(voll.box)};box.append(r,mehr);
+return{box,get:()=>voll?voll.get():get()}}
 function card(n,m){const d=$("d").value,h=db.filter(x=>x.n===n),l=h.at(-1),e=el("details",h.some(x=>x.d===d)?"done":"");
 const s=el("summary"),txt=el("div"),dot=el("span","dot",h.some(x=>x.d===d)?"✓":"");
-txt.append(el("b","",n||"Eigene Übung"),el("small","",l?"Zuletzt "+satzText(l):"Noch nicht eingetragen"));s.append(dot,txt);e.append(s);
-const ed=saetze(l?von_(l):Array.from({length:3},()=>[art(n)==="zeit"?30:10,0]),art(n));e.append(ed.box);
+txt.append(el("b","",n?lab(n):"Eigene Übung"),el("small","",l?"Zuletzt "+satzText(l):"Noch nicht eingetragen"));s.append(dot,txt);e.append(s);
+const ed=schnell(l?von_(l):Array.from({length:3},()=>[art(n)==="zeit"?30:10,0]),art(n));e.append(ed.box);
 if(art(n)==="zeit"){const h=el("button","go","⏱ Stoppuhr starten");let iv,t0,nr=0;h.onclick=()=>{if(iv){clearInterval(iv);iv=0;const f=ed.box.querySelectorAll("input");f[nr++%f.length].value=Math.round((Date.now()-t0)/1000);h.textContent="⏱ Stoppuhr starten";return}t0=Date.now();h.textContent="Stopp · 0 s";iv=setInterval(()=>h.textContent=`Stopp · ${Math.round((Date.now()-t0)/1000)} s`,250)};e.append(h)}
 if(l&&l.k>0&&von_(l).every(z=>z[0]>=12))e.append(el("p","","Tipp: Waren alle Sätze sauber, probier "+(l.k+2.5)+" kg mit weniger Wiederholungen."));
-if(ANI[n])e.append(erklaer(n));
+if(ANI[n]){const h=el("details"),su=el("summary","","❓ So geht's");h.style.cssText="background:none;border:0;box-shadow:none;padding:0;margin:8px 0 0";su.style.cssText="color:var(--mut);font-size:14px";h.append(su);h.ontoggle=()=>{if(h.open&&h.children.length===1)h.append(erklaer(n))};e.append(h)}
 const go=el("button","go ein","Eintragen");e.append(go);
 go.onclick=()=>{const z=ed.get(),name=n||$("on").value.trim();
 if(!(name&&z.length)){alert("Bitte Name und Wiederholungen oder Sekunden eintragen.");return}const{s:sa,w,k}=werte(z);
 const best=Math.max(0,...db.filter(x=>x.n===name).map(x=>x.k));
 const vor=level();db.push({d,n:name,m:n?m:$("om").value,k,s:sa,w,z});save();if(level()>vor){konfetti();alert(`Level ${level()} erreicht!`);color(localStorage.getItem("farbe"))}draw();
 if(best&&k>best){konfetti();alert("Neuer Bestwert: "+k+" kg")}const imPlan=go.closest("#plan");plan();free();
-if(imPlan){const c=[...$("plan").children].find(x=>!x.classList.contains("done"));if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"center"});clearInterval(iv);end=0;$("timer").click()}else alert("Stark, alle Übungen für heute erledigt!")}};
+if(imPlan){const c=[...$("plan").children].find(x=>!x.classList.contains("done"));if(c){c.open=true;c.scrollIntoView({behavior:"smooth",block:"center"});clearInterval(iv);end=0;$("timer").click()}else{let w;try{w=localStorage.getItem("fertig")}catch(e){}if(w!==d){try{localStorage.setItem("fertig",d)}catch(e){}konfetti()}}}};
 return e}
 function plan(){const oben=[1,3,4,2].includes(day());$("warm").replaceChildren(...["2 Min. locker gehen oder Seil springen",...(day()===0||day()===3?["15 Kniebeugen ohne Gewicht","10 Ausfallschritte je Bein","10 Hüftkreisen je Richtung"]:oben?["10 Armkreisen vor und zurück","10 Liegestütze an der Wand","10 Katze-Kuh"]:["20 Hampelmänner","10 Armkreisen","10 Kniebeugen"]),"Erste Übung mit 1 leichten Satz beginnen"].map(t=>el("p","","✓ "+t)));$("note").value=no[$("d").value]||"";$("tools").hidden=!edit;$("tname").value=T[day()];const c=new Date($("d").value+"T12:00"),g=c.getDay();$("days").replaceChildren();
 [1,2,3,4,5,6,0].forEach(w=>{const t=new Date(c);t.setDate(t.getDate()+(w+6)%7-(g+6)%7);const b=el("button",db.some(x=>x.d===iso(t))?"has":"",["So","Mo","Di","Mi","Do","Fr","Sa"][w]);
@@ -187,7 +201,7 @@ document.querySelectorAll("nav button").forEach(t=>t.onclick=()=>{document.query
 tab=+t.dataset.t;[0,1,2,3,4,5,6].forEach(i=>$("t"+i).hidden=i!==tab);$("timer").hidden=tab!==0;scrollTo(0,0)});
 $("body").onclick=ev=>{const m=ev.target.dataset.m;if(!m)return;
 $("tips").replaceChildren(el("h2","",N[m]),...Object.keys(ALL).filter(n=>ALL[n]===m).slice(0,5).map(n=>{const b=el("button","go",n);
-b.onclick=()=>{$("more").open=true;$("pick").value=n;free();document.querySelector('nav [data-t="0"]').click();const c=$("free").firstChild;c.open=true;c.scrollIntoView({block:"center"})};return b}));
+b.onclick=()=>{$("pick").closest("details").open=true;$("pick").value=n;free();document.querySelector('nav [data-t="0"]').click();const c=$("free").firstChild;c.open=true;c.scrollIntoView({block:"center"})};return b}));
 $("tips").scrollIntoView({behavior:"smooth",block:"nearest"})};
 let end=0,iv;$("timer").onclick=()=>{clearInterval(iv);if(end){end=0;$("timer").textContent="Pause "+$("rest").value+" s";return}end=Date.now()+$("rest").value*1000;
 const tick=()=>{const r=Math.ceil((end-Date.now())/1000);if(r>0){$("timer").textContent=r+" s, abbrechen";return}clearInterval(iv);$("timer").textContent="Weiter geht's!";navigator.vibrate?.(500)};tick();iv=setInterval(tick,250)};
@@ -195,8 +209,8 @@ $("pick").onchange=free;
 $("tname").onchange=()=>{T[day()]=$("tname").value.trim()||"Training";try{localStorage.setItem("titel",JSON.stringify(T))}catch(e){alert("Speichern geht hier nicht.")}plan()};
 $("clear").onclick=()=>{if($("clear").textContent==="Ganzen Tag leeren"){$("clear").textContent="Wirklich alles entfernen?";return}$("clear").textContent="Ganzen Tag leeren";setPlan(day(),[])};
 $("edit").onclick=()=>{edit=!edit;$("edit").textContent=edit?"Fertig":"Plan bearbeiten";plan()};
-$("add").onclick=()=>{const n=($("pick").value||$("on").value.replace(/[:|]/g," ")).trim(),m=$("pick").value?ALL[n]:$("om").value,g=day(),p=list(g);
-if(!n){alert("Bitte einen Namen eintragen.");return}if(p.some(x=>x[0]===n)){alert("Steht schon im Plan dieses Tages.");return}ALL[n]=m;setPlan(g,[...p,[n,m]])};$("d").onchange=()=>{if(!$("d").value)$("d").value=iso(new Date());plan();free()};
+$("add").onclick=()=>{const n=($("pick").value||$("on").value.replace(/[:|]/g," ")).trim(),m=$("pick").value?ALL[n]:$("om").value,g=day(),p=raw(g);
+if(!n){alert("Bitte einen Namen eintragen.");return}if(raw(g).some(x=>x[0]===n)){alert("Steht schon im Plan dieses Tages.");return}ALL[n]=m;setPlan(g,[...p,[n,m]])};$("d").onchange=()=>{if(!$("d").value)$("d").value=iso(new Date());plan();free()};
 try{$("rest").value=localStorage.getItem("pause")||"90"}catch(e){}$("timer").textContent="Pause "+$("rest").value+" s";
 $("rest").onchange=()=>{try{localStorage.setItem("pause",$("rest").value)}catch(e){}clearInterval(iv);end=0;$("timer").textContent="Pause "+$("rest").value+" s"};
 $("exp").onclick=()=>{try{localStorage.setItem("gesichert",Date.now())}catch(e){}dash();$("bk").value=JSON.stringify({db,plan:P,ch,titel:T,pa,no,sk,tq,ls});$("bk").select()};
@@ -233,7 +247,7 @@ const f={n:String(j.n).slice(0,20),v:String(j.v||"?").slice(0,8),l:+j.l||1,d:Str
 fr=fr.filter(x=>x.n!==f.n).concat(f);belohnung("Freund hinzugefügt!");$("fin").value="";keep()}catch(e){alert("Das ist keine gültige Nachricht aus der App.")}};
 $("note").onchange=()=>{no[$("d").value]=$("note").value;merk("notizen",no)};
 Object.keys(N).forEach(m=>$("zm").add(new Option(N[m],m)));
-$("zz").onclick=()=>{const m=$("zm").value;$("zl").replaceChildren(...Object.keys(ALL).filter(n=>ALL[n]===m).sort(()=>Math.random()-.5).slice(0,4).map(n=>{const b=el("button","go",n);b.onclick=()=>{$("more").open=true;$("pick").value=n;free();const c=$("free").firstChild;c.open=true;c.scrollIntoView({block:"center"})};return b}))};
+$("zz").onclick=()=>{const m=$("zm").value;$("zl").replaceChildren(...Object.keys(ALL).filter(n=>ALL[n]===m).sort(()=>Math.random()-.5).slice(0,4).map(n=>{const b=el("button","go",n);b.onclick=()=>{$("pick").closest("details").open=true;$("pick").value=n;free();const c=$("free").firstChild;c.open=true;c.scrollIntoView({block:"center"})};return b}))};
 const sick=()=>$("sick").textContent=pa.ab?"Krank-Modus ist an, tippen zum Beenden":"Krank-Modus einschalten";
 $("sick").onclick=()=>{const h=iso(new Date());if(pa.ab){for(let d=pa.ab;d<=h;d=plus(d,1))pa.tage.push(d);pa.ab=null}else pa.ab=h;merk("krank",pa);sick();draw()};
 let ch={days:[],cap:false};try{ch=JSON.parse(localStorage.getItem("challenge"))||ch}catch(e){}
@@ -287,7 +301,7 @@ $("ver").textContent="Version "+VERSION;$("neu").textContent="Neu: "+NEU;
 $("upd").onclick=async()=>{try{const r=await navigator.serviceWorker.getRegistration();await r.update();$("upd").textContent="Geprüft. Kommt ein Update, lädt die App neu."}catch(e){$("upd").textContent="Geht nur online mit der hochgeladenen App."}};
 if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener("controllerchange",()=>location.reload());
 setTimeout(()=>{$("splash").style.opacity=0;setTimeout(()=>$("splash").remove(),400)},1200);
-$("find").oninput=()=>{const q=$("find").value.toLowerCase();$("pick").replaceChildren(...Object.keys(ALL).filter(n=>n.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,"de")).map(n=>new Option(n,n)),new Option("Eigene Übung …",""));free()};
+$("find").oninput=()=>{const q=$("find").value.toLowerCase();$("pick").replaceChildren(...Object.keys(ALL).filter(n=>lab(n).toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,"de")).map(n=>new Option(n,n)),new Option("Eigene Übung …",""));free()};
 let start=0;try{start=+localStorage.getItem("start")||0;$("dauer").textContent=localStorage.getItem("dauer")||""}catch(e){}
 const uhr=()=>{if(!start){$("uhr").textContent="Training starten";return}const s=Math.floor((Date.now()-start)/1000);$("uhr").textContent=`Training beenden · ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
 $("uhr").onclick=()=>{if(start){$("dauer").textContent=`Letztes Training: ${Math.max(1,Math.round((Date.now()-start)/60000))} Minuten`;start=0}else start=Date.now();try{localStorage.setItem("start",start);localStorage.setItem("dauer",$("dauer").textContent)}catch(e){}uhr()};uhr();setInterval(uhr,1000);
@@ -423,8 +437,8 @@ plan();free();draw();
 let heuteIst=iso(new Date());
 function neuerTag(){const h=iso(new Date());if(h===heuteIst)return;heuteIst=h;$("d").value=h;$("live").hidden=true;plan();free();draw();challenge()}
 setInterval(neuerTag,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)neuerTag()});
-const gruppen=q=>Object.entries(N).map(([m,t])=>[m,t,Object.keys(ALL).filter(n=>ALL[n]===m&&n.toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,"de"))]).filter(g=>g[2].length);
-function auswahl(){const q=$("find").value.toLowerCase();$("pick").replaceChildren(...gruppen(q).map(([m,t,ns])=>{const o=el("optgroup");o.label=t;ns.forEach(n=>o.append(new Option(n,n)));return o}),new Option("Eigene Übung …",""));free()}
+const gruppen=q=>Object.entries(N).map(([m,t])=>[m,t,Object.keys(ALL).filter(n=>ALL[n]===m&&lab(n).toLowerCase().includes(q)).sort((a,b)=>a.localeCompare(b,"de"))]).filter(g=>g[2].length);
+function auswahl(){const q=$("find").value.toLowerCase();$("pick").replaceChildren(...gruppen(q).map(([m,t,ns])=>{const o=el("optgroup");o.label=t;ns.forEach(n=>o.append(new Option(lab(n),n)));return o}),new Option("Eigene Übung …",""));free()}
 $("find").oninput=auswahl;
 let ls=[];try{ls=JSON.parse(localStorage.getItem("listen"))||[]}catch(e){}
 const box=el("details");box.id="lists";box.innerHTML='<summary><b>📋 Meine Übungslisten</b></summary><div id="saved"></div><h2>Neue Liste</h2><input id="lname" placeholder="Name, z. B. Kurzes Armtraining" maxlength="30"><div id="lpick"></div><button id="lsave" class="go">Liste speichern</button>';
@@ -434,7 +448,7 @@ box.open=true;$("t6").append(box);
 const zeig=i=>{[0,1,2,3,4,5,6].forEach(k=>$("t"+k).hidden=k!==i);$("timer").hidden=i!==0;scrollTo(0,0)};
 $("kachel").onclick=()=>zeig(6);$("zur").onclick=()=>zeig(0);
 $("woche").onclick=()=>{edit=true;$("edit").textContent="Fertig";plan();zeig(0);$("days").scrollIntoView()};
-$("lpick").replaceChildren(...gruppen("").map(([m,t,ns])=>{const d=el("details");d.append(el("summary","",`▸ ${t} (${ns.length})`));ns.forEach(n=>{const lab=el("label"),c=el("input");c.type="checkbox";c.value=n;c.style.cssText="width:22px;min-height:22px";lab.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 0";lab.append(c,n);const z=el("div"),info=el("button","go","👁 Ansehen"),info_=el("div");info.style.cssText="width:auto;min-height:36px;padding:4px 12px;font-size:13px";
+$("lpick").replaceChildren(...gruppen("").map(([m,t,ns])=>{const d=el("details");d.append(el("summary","",`▸ ${t} (${ns.length})`));ns.forEach(n=>{const lab=el("label"),c=el("input");c.type="checkbox";c.value=n;c.style.cssText="width:22px;min-height:22px";lab.style.cssText="display:flex;gap:10px;align-items:center;padding:8px 0";lab.append(c,AUCH[n]?`${n} (${AUCH[n]})`:n);const z=el("div"),info=el("button","go","👁 Ansehen"),info_=el("div");info.style.cssText="width:auto;min-height:36px;padding:4px 12px;font-size:13px";
 info.onclick=()=>{if(z.firstChild){z.replaceChildren();info.textContent="👁 Ansehen"}else{z.append(erklaer(n));info.textContent="Schließen"}};lab.style.flex="1";info_.style.cssText="display:flex;gap:8px;align-items:center";info_.append(lab,info);d.append(info_,z)});return d}));
 $("lsave").onclick=()=>{const u=[...document.querySelectorAll("#lpick input:checked")].map(c=>c.value),n=$("lname").value.trim();if(!n||!u.length){alert("Bitte Namen eintragen und mindestens eine Übung anhaken.");return}
 ls.push({n,u});merk("listen",ls);$("lname").value="";document.querySelectorAll("#lpick input").forEach(c=>c.checked=false);listen()};
@@ -446,17 +460,21 @@ heute.prepend($("warn"),$("dash"),$("days"),heute.querySelector(".hero"),$("guid
 document.querySelector('nav [data-t="3"]').style.display="none";
 const opt=el("button","","⚙️");opt.id="opt";opt.setAttribute("aria-label","Verlauf und Einstellungen");opt.onclick=()=>document.querySelector('nav [data-t="3"]').click();$("t0").prepend(opt);
 const zk=el("button","go","‹ Zurück");zk.onclick=()=>document.querySelector('nav [data-t="0"]').click();$("t3").prepend(zk);
-const bars=el("div","ex");$("review").after(bars);const pause=el("div","ex");$("body").after(pause);const next=el("div","ex");$("skills").before(next);
+const bars=el("div","ex");$("review").after(bars);const pause=el("div","ex");$("review").after(pause);const next=el("div","ex");$("skills").before(next);
 function extras(){const h=iso(new Date()),von=iso(new Date(Date.now()-6*864e5));
 const v=Object.keys(N).map(m=>[N[m],db.filter(x=>x.m===m&&x.d>=von&&x.d<=h).reduce((a,x)=>a+x.s,0)]),max=Math.max(1,...v.map(x=>x[1]));
 bars.replaceChildren(el("b","","Sätze pro Muskel, 7 Tage"),...v.map(([n,z])=>{const d=el("div"),p=el("progress");p.max=max;p.value=z;p.style.width="100%";d.append(el("small","",`${n}: ${z}`),p);return d}));
-pause.replaceChildren(el("b","","Zuletzt trainiert"),...Object.keys(N).map(m=>{const d=db.filter(x=>x.m===m&&x.d<=h).map(x=>x.d).sort().at(-1),t=d?Math.round((Date.parse(h)-Date.parse(d))/864e5):null;return el("p","",`${N[m]}: ${t===null?"noch nie":t===0?"heute":t===1?"gestern":"vor "+t+" Tagen"}`)}));
+const alt=Object.keys(N).map(m=>{const d=db.filter(x=>x.m===m&&x.d<=h).map(x=>x.d).sort().at(-1);return[N[m],d?Math.round((Date.parse(h)-Date.parse(d))/864e5):null]}).sort((x,y)=>(y[1]??1e9)-(x[1]??1e9));
+const raster=el("div");raster.style.cssText="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px";
+alt.forEach(([n,t])=>{const farbe=t===null?"var(--mut)":t<=2?"#3ddc84":t<=5?"#ffc53d":"#ff6b6b",k=el("div");k.style.cssText=`background:var(--bg);border-radius:14px;padding:10px;border-left:5px solid ${farbe}`;
+const z=el("b","",t===null?"–":t===0?"Heute":t===1?"Gestern":`${t} Tage`);z.style.cssText=`display:block;font-size:22px;color:${farbe}`;k.append(el("small","",n),z);raster.append(k)});
+pause.replaceChildren(el("b","","Zuletzt trainiert"),raster,el("p","","Grün: bis 2 Tage her · Gelb: 3 bis 5 · Rot: länger · Grau: noch nie"));
 next.replaceChildren(el("b","","🎯 Deine nächsten Ziele"),...Object.entries(PFAD).filter(([n])=>n!=="Mobility").map(([n,st])=>{const z=st[sk[n]||0];return el("p","",z?`${n}: ${z[0]} (${z[1]})`:`${n}: alles geschafft ✓`)}))}
 document.querySelectorAll("nav button").forEach(t=>t.addEventListener("click",()=>{extras();friends();opt.blur()}));extras();friends();
 const stil=v=>{document.documentElement.dataset.stil=v;$("stil").value=v};
 try{stil(localStorage.getItem("stil")||"")}catch(e){}
 $("stil").onchange=()=>{stil($("stil").value);try{localStorage.setItem("stil",$("stil").value)}catch(e){}};
-const KEYS="train plan titel pause farbe stil krank notizen challenge tagesquests skills listen freunde name dauer bonus outfit gruppe pokale".split(" ");
+const KEYS="train plan titel pause farbe stil krank notizen challenge tagesquests skills listen freunde name dauer bonus outfit gruppe gruppen pokale".split(" ");
 $("fsave").onclick=async()=>{const keys={};KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)keys[k]=v});const name=`training-sicherung-${iso(new Date())}.json`,f=new File([JSON.stringify({app:"training",keys})],name,{type:"application/json"});
 try{if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f]});else{const a=el("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}localStorage.setItem("gesichert",Date.now());dash()}catch(e){if(e.name!=="AbortError"){const a=el("a");a.href=URL.createObjectURL(f);a.download=name;a.click()}}};
 $("fload").onclick=()=>$("file").click();
@@ -493,25 +511,56 @@ const schrank=el("div","ex");schrank.hidden=true;fx.after(schrank);
 function kleider(){schrank.replaceChildren(el("b","","Flexis Kleiderschrank"),...OUTFITS.map(([id,n,wie,ok])=>{const b=el("button","go",ok()?n+(outfit.includes(id)?" ✓":""):`🔒 ${n}: ${wie}`);b.disabled=!ok();b.style.opacity=ok()?1:.45;b.onclick=()=>{outfit=outfit.includes(id)?outfit.filter(x=>x!==id):[...outfit,id];merk("outfit",outfit);flexi();kleider()};return b}))}
 fx.style.cursor="pointer";fx.setAttribute("role","button");fx.tabIndex=0;fx.onclick=()=>{schrank.hidden=!schrank.hidden;kleider()};fx.onkeydown=e=>{if(e.key==="Enter")fx.onclick()};
 const SB="https://mzshbohyptsovwqxaous.supabase.co",SBK="sb_publishable_bpjWQsu20S5a7yZyjvJk-Q_CYjGaAXn";
-let gr=null;try{gr=JSON.parse(localStorage.getItem("gruppe"))}catch(e){}
+let grs=[],akt=0;try{grs=JSON.parse(localStorage.getItem("gruppen"))||[];const alt=JSON.parse(localStorage.getItem("gruppe"));if(!grs.length&&alt)grs=[{...alt,name:"Meine Gruppe"}]}catch(e){}
+const gsave=()=>merk("gruppen",grs);
 async function rpc(f,d){const r=await fetch(`${SB}/rest/v1/rpc/${f}`,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(d)});if(!r.ok)throw new Error(r.status);const t=await r.text();return t?JSON.parse(t):null}
 const on=el("div","ex");$("me").after(on);
 const uid=()=>crypto.randomUUID(),neuCode=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>"abcdefghjkmnpqrstuvwxyz23456789"[x%31]).join("");
-let stand=[],info="";
-function zeigeOnline(){on.replaceChildren(el("b","","🌐 Online-Rangliste"));const knopf=(t,f)=>{const b=el("button","go",t);b.onclick=()=>f(b);return b};
-if(!gr){const i=el("input");i.placeholder="Gruppen-Code von Freunden";i.style.marginTop="10px";on.append(el("p","","Online sehen alle in der Gruppe: Spitzname, Level, Trainingstage und Sätze der letzten 7 Tage."),knopf("Neue Gruppe erstellen",()=>beitreten(neuCode())),i,knopf("Gruppe beitreten",()=>beitreten(i.value.trim().toLowerCase())));return}
-if(info)on.append(el("p","",info));
-stand.forEach((m,i)=>{const d=el("div"),tag=Math.floor((Date.now()-Date.parse(m.updated))/864e5);d.append(el("p","",`${["🥇","🥈","🥉"][i]||i+1+"."} ${m.name}${m.me?" (du)":""} · ${titel(m.level)} · ${m.days} Tage, ${m.sets} Sätze${tag>0?` · Stand vor ${tag} T.`:""}`));
+let stand={},info="";
+function zeigeOnline(){const gr=grs[akt];on.replaceChildren(el("b","","🏆 Rangliste deiner Gruppen"));const knopf=(t,f)=>{const b=el("button","go",t);b.onclick=()=>f(b);return b};
+const neu=el("details"),nm=el("input"),co=el("input");neu.style.cssText="margin-top:12px";nm.placeholder="Gruppenname, z. B. Gym-Crew";nm.maxLength=20;co.placeholder="Code von Freunden";co.style.marginTop="8px";
+neu.append(el("summary","","➕ Gruppe erstellen oder beitreten"),nm,knopf("Neue Gruppe erstellen",()=>beitreten(neuCode(),nm.value)),co,knopf("Mit Code beitreten",()=>beitreten(co.value.trim().toLowerCase(),nm.value)));
+if(!gr){neu.open=true;on.append(el("p","","Tritt einer Gruppe bei, dann siehst du hier deine Freunde."),neu);return}
+const wahl=el("select");wahl.setAttribute("aria-label","Gruppe");wahl.style.marginTop="10px";grs.forEach((x,i)=>wahl.add(new Option(x.name,i)));wahl.value=akt;wahl.onchange=()=>{akt=+wahl.value;zeigeOnline();sync()};on.append(wahl);
+if(info)on.append(el("p","",info));const l=stand[gr.code]||[];if(!l.length)on.append(el("p","","Noch nichts geladen."));
+l.forEach((m,i)=>{const d=el("div");d.append(el("p","",`${["🥇","🥈","🥉"][i]||i+1+"."} ${m.name}${m.me?" (du)":""} · ${titel(m.level)} · ${m.days} Tage, ${m.sets} Sätze`));
 if(!m.me)d.append(knopf(`👊 ${m.name} anstupsen`,async b=>{try{await rpc("gf_nudge",{p_id:gr.id,p_to:m.pid});b.textContent="Angestupst ✓";b.disabled=true}catch(e){alert("Hat nicht geklappt. Bist du online?")}}));on.append(d)});
-on.append(el("p","",`Gruppen-Code: ${gr.code}`),knopf("Gruppe einladen",()=>teilen(`Komm in meine GripForce-Gruppe 💪 Code: ${gr.code}\n${location.origin}${location.pathname}?einladung=1&gruppe=${gr.code}`)),knopf("Aktualisieren",sync),knopf("Gruppe verlassen",async b=>{if(b.textContent!=="Wirklich verlassen"){b.textContent="Wirklich verlassen";return}try{await rpc("gf_leave",{p_id:gr.id});gr=null;stand=[];info="";localStorage.removeItem("gruppe");zeigeOnline()}catch(e){alert("Dafür brauchst du Internet.")}}))}
-function beitreten(code){if(code.length<12){alert("Der Code hat 12 Zeichen.");return}if(!$("me").value.trim()){alert("Bitte zuerst oben einen Spitznamen eintragen.");$("me").focus();return}merk("name",$("me").value);try{localStorage.setItem("name",$("me").value)}catch(e){}gr={code,id:gr?.id||uid()};merk("gruppe",gr);sync()}
-async function sync(){if(!gr)return zeigeOnline();const h=iso(new Date()),von=iso(new Date(Date.now()-6*864e5)),wk=db.filter(x=>x.d>=von&&x.d<=h);
-try{const r=await rpc("gf_sync",{p_code:gr.code,p_id:gr.id,p_name:$("me").value.trim()||"Ohne Name",p_level:level(),p_days:new Set(wk.map(x=>x.d)).size,p_sets:wk.reduce((a,x)=>a+x.s,0)});stand=r.members;info="";
-if(r.nudges.length){const t=`👊 ${r.nudges.join(", ")} will mit dir ins Gym!`;info=t;konfetti();alert(t)}}catch(e){info="Gerade keine Verbindung zum Server."}zeigeOnline()}
+if(l.length===1)on.append(el("p","","Du bist noch allein. Lade Freunde ein."));
+on.append(el("p","",`Code: ${gr.code}`),knopf("Freunde in diese Gruppe einladen",()=>teilen(`Komm in meine GripForce-Gruppe „${gr.name}“ 💪 Code: ${gr.code}\n${location.origin}${location.pathname}?einladung=1&gruppe=${gr.code}`)),knopf("Aktualisieren",sync),knopf("Gruppe verlassen",async b=>{if(b.textContent!=="Wirklich verlassen"){b.textContent="Wirklich verlassen";return}try{await rpc("gf_leave",{p_id:gr.id});grs.splice(akt,1);akt=0;info="";gsave();localStorage.removeItem("gruppe");zeigeOnline();sync()}catch(e){alert("Dafür brauchst du Internet.")}}),neu)}
+function beitreten(code,name){if(code.length<12){alert("Der Code hat 12 Zeichen.");return false}if(!$("me").value.trim()){alert("Bitte zuerst oben einen Spitznamen eintragen.");$("me").focus();return false}try{localStorage.setItem("name",$("me").value)}catch(e){}
+let i=grs.findIndex(x=>x.code===code);if(i<0){i=grs.push({code,id:uid(),name:(name||"").trim()||`Gruppe ${grs.length+1}`})-1;gsave()}akt=i;info="";sync();return true}
+async function sync(){const gr=grs[akt];if(!gr)return zeigeOnline();const h=iso(new Date()),von=iso(new Date(Date.now()-6*864e5)),wk=db.filter(x=>x.d>=von&&x.d<=h);
+try{const r=await rpc("gf_sync",{p_code:gr.code,p_id:gr.id,p_name:$("me").value.trim()||"Ohne Name",p_level:level(),p_days:new Set(wk.map(x=>x.d)).size,p_sets:wk.reduce((a,x)=>a+x.s,0)});stand[gr.code]=r.members;info="";
+if(r.nudges.length){info=`👊 ${r.nudges.join(", ")} will mit dir ins Gym!`;konfetti();alert(info)}}catch(e){info="Gerade keine Verbindung zum Server."}zeigeOnline()}
 zeigeOnline();sync();
 document.querySelector('nav [data-t="4"]').addEventListener("click",sync);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden&&!$("t4").hidden)sync()},60000);
 const einl=new URLSearchParams(location.search).get("gruppe");
-if(einl&&gr?.code!==einl){document.querySelector('nav [data-t="4"]').click();const b=el("button","go",`Gruppe ${einl} beitreten`);b.onclick=()=>{beitreten(einl);if(gr?.code===einl)b.remove()};on.before(b)}
+if(einl&&!grs.some(x=>x.code===einl)){document.querySelector('nav [data-t="4"]').click();const b=el("button","go",`Gruppe ${einl} beitreten`);b.onclick=()=>{if(beitreten(einl))b.remove()};on.before(b)}
+const heim=el("button","go");$("guide").after(heim);
+const heimText=()=>heim.textContent=daheim===$("d").value?"🏠 Zuhause-Plan ist an · zurück zum Gym-Plan":"🏠 Heute kein Gym? Zuhause trainieren";
+heim.onclick=()=>{daheim=daheim===$("d").value?"":$("d").value;try{localStorage.setItem("daheim",daheim)}catch(e){}plan()};new MutationObserver(heimText).observe($("sub"),{childList:true});heimText();
+const man=el("details"),ms=el("summary");ms.append(el("b","","Ohne Internet: Stand per Nachricht"));man.append(ms);[...$("t4").children].filter(x=>x!==on&&x!==$("me")&&x.tagName!=="H1"&&!x.matches("button.go.einl")&&!x.textContent.startsWith("Gruppe ")).forEach(x=>man.append(x));$("t4").append(man);
+const ed=el("div");$("woche").replaceWith(ed);let eg=day();
+function editor(){const p=raw(eg),kl=(t,f)=>{const b=el("button","go",t);b.onclick=f;return b},neuSetzen=a=>{setPlan(eg,a);editor()};
+const wahl=(wert,leer)=>{const s=el("select");if(leer)s.add(new Option(leer,""));gruppen("").forEach(([m,t,ns])=>{const o=el("optgroup");o.label=t;ns.forEach(n=>o.append(new Option(lab(n),n)));s.append(o)});s.value=wert;return s};
+const chips=el("div");chips.style.cssText="display:grid;grid-template-columns:repeat(7,1fr);gap:4px";[1,2,3,4,5,6,0].forEach(g=>{const b=kl(["So","Mo","Di","Mi","Do","Fr","Sa"][g],()=>{eg=g;editor()});b.style.cssText="padding:0;margin:0"+(g===eg?"":";background:var(--card);color:var(--mut)");chips.append(b)});
+const titelF=el("input");titelF.value=T[eg];titelF.maxLength=30;titelF.setAttribute("aria-label","Name des Tages");titelF.style.marginTop="10px";const merkT=t=>{T[eg]=t;merk("titel",T);plan()};titelF.onchange=()=>merkT(titelF.value.trim()||"Training");
+const zeilen=p.map(([n,m],i)=>{const d=el("div");d.style.cssText="display:grid;grid-template-columns:1fr 46px 46px;gap:6px;margin-top:8px";const s=wahl(n);s.setAttribute("aria-label","Übung austauschen");
+s.onchange=()=>{if(p.some(x=>x[0]===s.value)){alert("Steht schon an diesem Tag.");editor();return}const a=[...p];a[i]=[s.value,ALL[s.value]];neuSetzen(a)};
+const hoch=kl("↑",()=>{if(!i)return;const a=[...p];[a[i-1],a[i]]=[a[i],a[i-1]];neuSetzen(a)}),weg=kl("✕",()=>neuSetzen(p.filter((_,j)=>j!==i)));hoch.setAttribute("aria-label","Nach oben");weg.setAttribute("aria-label","Entfernen");d.append(s,hoch,weg);return d});
+const dazu=wahl("","➕ Übung hinzufügen …");dazu.style.marginTop="12px";dazu.onchange=()=>{const n=dazu.value;if(!n)return;if(p.some(x=>x[0]===n)){alert("Steht schon an diesem Tag.");dazu.value="";return}if(!p.length&&T[eg]==="Ruhetag")merkT("Training");neuSetzen([...p,[n,ALL[n]]])};
+ed.replaceChildren(el("h2","","Mein Wochenplan"),chips,titelF,...zeilen,...(p.length?[]:[el("p","","😴 Ruhetag. Füg eine Übung hinzu, um hier zu trainieren.")]),dazu,...(p.length?[kl("😴 Als Ruhetag setzen",e=>{const b=e.target;if(b.textContent!=="Wirklich? Übungen werden entfernt"){b.textContent="Wirklich? Übungen werden entfernt";return}merkT("Ruhetag");neuSetzen([])})]:[]))}
+$("kachel").addEventListener("click",()=>{eg=day();editor()});$("lists").open=false;
+const klapp=t=>{const d=el("details"),su=el("summary");su.append(el("b","",t));d.append(su);return d};
+const eigen=klapp("➕ Andere Übung eintragen");$("plan").after(eigen);[$("find"),$("pick"),$("own"),$("free"),$("add")].forEach(x=>eigen.append(x));
+[...$("more").querySelectorAll("h2")].filter(h=>h.textContent==="Andere Übung").forEach(h=>h.remove());$("more").querySelector("summary b").textContent="Mehr: Notiz, Zufall, Datum";
+const hilfen=klapp("⏱ Aufwärmen, Stoppuhr, geführt");eigen.after(hilfen);const warm=$("warm").closest("details");[$("guide"),warm,$("uhr"),$("dauer")].forEach(x=>hilfen.append(x));
+document.querySelectorAll("#zl button").forEach(b=>b.remove());
+const titelVon=t=>[...$("more").querySelectorAll("h2")].find(h=>h.textContent===t);
+const wurf=el("div","ex");wurf.append(titelVon("Zufalls-Training"),$("zm"),$("zz"),$("zl"));wurf.className="";eigen.append(wurf);
+$("zl").addEventListener("click",ev=>{if(!ev.target.matches("button"))return;document.querySelector('nav [data-t="0"]').click();$("free").firstChild.scrollIntoView({block:"center"})});
+const tagBox=el("div","ex");tagBox.append(titelVon("Notiz zum Tag"),$("note"),titelVon("Datum ändern"),$("d"));$("t3").children[0].after(tagBox);
+$("more").remove();
 if(new URLSearchParams(location.search).has("einladung"))belohnung("Willkommen!");
 if("serviceWorker"in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js");
 </script></body></html>
